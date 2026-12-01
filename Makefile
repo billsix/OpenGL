@@ -61,7 +61,7 @@ C_BUILD_PRELUDE = cmake -S $(REPO_MOUNT) -B /opt/ogl-build -G Ninja \
 # is escaped so it evaluates inside the container (after the venv activate), not
 # on the host.
 PY_INSTALL_PRELUDE = source /venv/bin/activate && cd $(PKG_DIR) && \
-	uv pip install --no-deps --no-index --no-build-isolation -e . --python \$$(which python) >/dev/null
+	pip install --quiet --no-deps --no-index --no-build-isolation -e . >/dev/null
 
 
 .PHONY: all
@@ -134,8 +134,7 @@ type-check: ## Type-check the Python port: ty + annotate-every-binding checker
 		$(FILES_TO_MOUNT) \
 		$(CONTAINER_NAME) \
 		-c 'source /venv/bin/activate && cd $(PKG_DIR) && \
-		    uv pip install --no-deps --no-index --no-build-isolation -e . \
-		        --python "$$(which python)" >/dev/null; \
+		    pip install --quiet --no-deps --no-index --no-build-isolation -e . >/dev/null; \
 		    s=0; \
 		    ty check src/mcnopper || s=1; \
 		    cd $(REPO_MOUNT) && \

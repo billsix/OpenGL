@@ -14,7 +14,7 @@ export MCNOPPER_MEDIA="${MCNOPPER_MEDIA:-/opengl/Binaries}"
 cd /opengl/python/
 
 # Install the package in editable mode (deps are pre-installed in the image).
-uv pip install --no-deps --no-index --no-build-isolation -e . --python "$(which python)"
+pip install --quiet --no-deps --no-index --no-build-isolation -e .
 
 # Quick health check: make sure every demo module imports. Most demos are flat
 # modules (mcnopper.exampleNN); the four with co-located shaders are a

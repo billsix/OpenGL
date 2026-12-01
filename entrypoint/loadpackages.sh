@@ -16,4 +16,4 @@ cmake --build /opt/ogl-build
 
 # Editable-install the Python port.
 ( cd /opengl/python && \
-  uv pip install --no-deps --no-index --no-build-isolation -e . --python "$(which python)" )
+  pip install --quiet --no-deps --no-index --no-build-isolation -e . )
