@@ -1615,35 +1615,35 @@ def draw_menubar(
     gates' hook; never set it for a user). Call between
     ``imgui.new_frame()`` and ``imgui.render()``."""
     poll_fullscreen_key(win=win, state=state)
-    if not imgui.begin_main_menu_bar():  # ty: ignore[unresolved-attribute]  # guarded by HAS_IMGUI
+    if not imgui.begin_main_menu_bar():  # ty: ignore[missing-union-attribute]  # guarded by HAS_IMGUI
         return
-    if imgui.begin_menu(label="File"):  # ty: ignore[unresolved-attribute]
-        clicked_quit, _ = imgui.menu_item(  # ty: ignore[unresolved-attribute]
+    if imgui.begin_menu(label="File"):  # ty: ignore[missing-union-attribute]
+        clicked_quit, _ = imgui.menu_item(  # ty: ignore[missing-union-attribute]
             label="Quit", shortcut="Esc", p_selected=False
         )
         if clicked_quit:
             glfw.set_window_should_close(window=win, value=True)
-        imgui.end_menu()  # ty: ignore[unresolved-attribute]
-    if imgui.begin_menu(label="View"):  # ty: ignore[unresolved-attribute]
-        clicked_fs, _ = imgui.menu_item(  # ty: ignore[unresolved-attribute]
+        imgui.end_menu()  # ty: ignore[missing-union-attribute]
+    if imgui.begin_menu(label="View"):  # ty: ignore[missing-union-attribute]
+        clicked_fs, _ = imgui.menu_item(  # ty: ignore[missing-union-attribute]
             label="Fullscreen",
             shortcut=FULLSCREEN_KEY_LABEL,
             p_selected=state.fullscreen,
         )
         if clicked_fs:
             toggle_fullscreen(win=win, state=state)
-        imgui.end_menu()  # ty: ignore[unresolved-attribute]
-    if panel is not None and imgui.begin_menu(label="Controls"):  # ty: ignore[unresolved-attribute]
+        imgui.end_menu()  # ty: ignore[missing-union-attribute]
+    if panel is not None and imgui.begin_menu(label="Controls"):  # ty: ignore[missing-union-attribute]
         panel()
-        imgui.end_menu()  # ty: ignore[unresolved-attribute]
-    imgui.end_main_menu_bar()  # ty: ignore[unresolved-attribute]
+        imgui.end_menu()  # ty: ignore[missing-union-attribute]
+    imgui.end_main_menu_bar()  # ty: ignore[missing-union-attribute]
     if panel is not None and os.environ.get("MVP_CONTROLS_WINDOW"):
-        imgui.begin(  # ty: ignore[unresolved-attribute]
+        imgui.begin(  # ty: ignore[missing-union-attribute]
             name="Controls (verification window)",
-            flags=imgui.WindowFlags_.always_auto_resize,  # ty: ignore[unresolved-attribute]
+            flags=imgui.WindowFlags_.always_auto_resize,  # ty: ignore[missing-union-attribute]
         )
         panel()
-        imgui.end()  # ty: ignore[unresolved-attribute]
+        imgui.end()  # ty: ignore[missing-union-attribute]
 
 
 def run_demo(
@@ -1700,8 +1700,8 @@ def run_demo(
     # HAS_IMGUI is False exactly then — a correlation ty cannot see, hence
     # the ignores here and in the render block below.
     if HAS_IMGUI:
-        imgui.create_context()  # ty: ignore[unresolved-attribute]
-        impl: Any = GlfwRenderer(win)  # ty: ignore[call-non-callable]
+        imgui.create_context()  # ty: ignore[missing-union-attribute]
+        impl: Any = GlfwRenderer(win)  # ty: ignore[not-callable]
     else:
         impl = None
 
@@ -1796,10 +1796,10 @@ def run_demo(
             saved_stencil: bool = GL.glIsEnabled(GL.GL_STENCIL_TEST)
             GL.glDisable(GL.GL_STENCIL_TEST)
 
-            imgui.new_frame()  # ty: ignore[unresolved-attribute]  # guarded by HAS_IMGUI (see init note)
+            imgui.new_frame()  # ty: ignore[missing-union-attribute]  # guarded by HAS_IMGUI (see init note)
             draw_menubar(win=win, state=win_state, panel=callbacks.imgui_panel)
-            imgui.render()  # ty: ignore[unresolved-attribute]  # guarded by HAS_IMGUI (see init note)
-            impl.render(imgui.get_draw_data())  # ty: ignore[unresolved-attribute]  # guarded by HAS_IMGUI (see init note)
+            imgui.render()  # ty: ignore[missing-union-attribute]  # guarded by HAS_IMGUI (see init note)
+            impl.render(imgui.get_draw_data())  # ty: ignore[missing-union-attribute]  # guarded by HAS_IMGUI (see init note)
 
             if saved_stencil:
                 GL.glEnable(GL.GL_STENCIL_TEST)
