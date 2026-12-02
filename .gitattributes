@@ -6,6 +6,8 @@
 # Binary files - do not normalize line endings
 ###############################################################################
 *.hdr filter=lfs diff=lfs merge=lfs -text
+# doge2.hdr was committed as a regular file, not an LFS pointer: keep it out of LFS
+Binaries/doge2.hdr -filter -diff -merge -text
 *.tga binary
 *.png binary
 *.jpg binary
