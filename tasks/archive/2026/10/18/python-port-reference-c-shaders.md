@@ -4,7 +4,9 @@
 52/52, demos 5/13/48 compiled+ran headless), and a referenced-shader demo (15) ran on the
 maintainer's display. Remaining full-parity spot-checks are ordinary maintainer display
 work, not a blocker.
+
 **Priority:** 3
+
 **Difficulty:** 3
 
 ## BLUF

@@ -5,7 +5,9 @@
 on-entry build relinks cleanly; `make check` imports 52/52); the maintainer display-confirmed
 `make run N=…` (Python/Wayland), `make shell`→`run-c N=…` (C/X11) and `mcnopper N`. The
 C-vs-Wayland/GLEW constraint and the `run-c` helper are the settled outcome.
+
 **Priority:** 4
+
 **Difficulty:** 5
 
 ## Decisions (maintainer, William Emerison Six <billsix@gmail.com>, 2026-10-18)
