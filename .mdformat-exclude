@@ -1,0 +1,8 @@
+# Tracked Markdown that entrypoint/format-markdown.sh leaves alone: one git glob
+# pathspec per line (`**` crosses directories).
+tasks/review/**
+**/elpa/**
+AGENTS.md
+Binaries/README.md
+README.md
+THIRD-PARTY.md
