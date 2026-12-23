@@ -64,10 +64,9 @@ def run(n: int) -> None:
         raise ValueError(f"demo number must be 1..{demo_count}, got {n}")
     from pathlib import Path
 
-    pkg_root: Path = Path(__file__).resolve().parent
     # Flat module (most demos), or the exampleNN/exampleNN.py subpackage for
     # the four demos that carry co-located shaders.
-    if (pkg_root / f"example{n:02d}.py").exists():
+    if (Path(__file__).resolve().parent / f"example{n:02d}.py").exists():
         mod_name: str = f"mcnopper.example{n:02d}"
     else:
         mod_name = f"mcnopper.example{n:02d}.example{n:02d}"

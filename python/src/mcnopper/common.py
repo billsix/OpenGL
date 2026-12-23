@@ -189,8 +189,7 @@ def _maybe_bump_version(src: str) -> str:
     m: re.Match[str] | None = re.search(r"#version\s+(\d+)\s*([a-z]*)", src)
     if not m:
         return src
-    ver: int = int(m.group(1))
-    if ver >= 420:
+    if int(m.group(1)) >= 420:
         return src
     profile: str = m.group(2) or "core"
     return src[: m.start()] + f"#version 420 {profile}" + src[m.end() :]
@@ -470,8 +469,7 @@ def load_hdr(filename: str) -> tuple[int, int, np.ndarray]:
     with open(filename, mode="rb") as f:
         data: bytes = f.read()
     nl: int = data.index(b"\n")
-    sig: bytes = data[:nl]
-    assert sig.startswith(b"#?"), "not an HDR file"
+    assert data[:nl].startswith(b"#?"), "not an HDR file"
     i: int = nl + 1
     fmt: str = "rgb"
     while True:
@@ -484,9 +482,8 @@ def load_hdr(filename: str) -> tuple[int, int, np.ndarray]:
             if b"XYZE" in line.upper():
                 fmt = "xyz"  # noqa: F841 (XYZE detected, RGBE-only port)
     res_nl: int = data.index(b"\n", i)
-    res: str = data[i:res_nl].decode()
+    parts: list[str] = data[i:res_nl].decode().split()
     i = res_nl + 1
-    parts: list[str] = res.split()
     assert len(parts) == 4
     if parts[0] == "-Y":
         height, width = int(parts[1]), int(parts[3])
@@ -1129,12 +1126,13 @@ def make_cylinder(half_height: float, radius: float, slices: int = 32) -> Shape:
     for j in range(slices):
         cap_bot_idx.extend([base_bot, base_bot + 2 + j, base_bot + 1 + j])
 
-    idx: list[int] = side_idx + cap_top_idx + cap_bot_idx
     return Shape(
         vertices=np.asarray(verts, dtype=np.float32),
         normals=np.asarray(nors, dtype=np.float32),
         texcoords=np.asarray(uvs, dtype=np.float32),
-        indices=np.asarray(idx, dtype=np.uint32),
+        indices=np.asarray(
+            side_idx + cap_top_idx + cap_bot_idx, dtype=np.uint32
+        ),
     )
 
 
@@ -1171,12 +1169,11 @@ def make_cone(half_height: float, radius: float, slices: int = 32) -> Shape:
     cap_idx: list[int] = []
     for j in range(slices):
         cap_idx.extend([base, base + 2 + j, base + 1 + j])
-    idx: list[int] = side_idx + cap_idx
     return Shape(
         vertices=np.asarray(verts, dtype=np.float32),
         normals=np.asarray(nors, dtype=np.float32),
         texcoords=np.asarray(uvs, dtype=np.float32),
-        indices=np.asarray(idx, dtype=np.uint32),
+        indices=np.asarray(side_idx + cap_idx, dtype=np.uint32),
     )
 
 
