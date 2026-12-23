@@ -44,8 +44,7 @@ def _shuffled_colors(rng: np.random.Generator) -> np.ndarray:
                     255,
                 )
     flat: np.ndarray = out.reshape(-1, 4)
-    perm: np.ndarray = rng.permutation(len(flat))
-    flat = flat[perm].copy()
+    flat = flat[rng.permutation(len(flat))].copy()
     return flat.reshape(n, n, n, 4)
 
 

@@ -143,9 +143,8 @@ def _load_splats() -> dict:
         )
     count: int = doc.accessors[attrs["POSITION"]].count
     # World matrix of the node that carries mesh 0 (identity if none).
-    graph: gltf.Scene = gltf.load_node_graph(doc)
     world: np.ndarray = np.eye(4, dtype=np.float32)
-    for node in graph.nodes:
+    for node in gltf.load_node_graph(doc).nodes:
         if node.mesh == 0:
             world = node.world
             break

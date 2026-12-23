@@ -118,7 +118,6 @@ def update(dt: float) -> bool:
     model: np.ndarray = common.translate(x=0, y=-0.5, z=0) @ common.rotate_x(
         45.0
     )
-    nm: np.ndarray = model[:3, :3]
 
     GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)  # ty: ignore[unsupported-operator]
     GL.glActiveTexture(GL.GL_TEXTURE0)
@@ -134,7 +133,7 @@ def update(dt: float) -> bool:
     GL.glUseProgram(state["prog"])
     common.upload_matrix(loc=state["vp_loc"], m=vp)
     common.upload_matrix(loc=state["m_loc"], m=model)
-    common.upload_matrix3(loc=state["n_loc"], m=nm)
+    common.upload_matrix3(loc=state["n_loc"], m=model[:3, :3])
     GL.glUniform4f(state["cam_loc"], *cam)
     GL.glFrontFace(GL.GL_CCW)
     GL.glBindVertexArray(state["vao"])

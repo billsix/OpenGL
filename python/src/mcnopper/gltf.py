@@ -243,8 +243,7 @@ def _decode_accessor(
         out = np.vstack(rows).astype(np.float32)
 
     if acc.normalized:
-        maxv: float = float(np.iinfo(dtype).max)
-        out = out / maxv
+        out = out / float(np.iinfo(dtype).max)
     return out
 
 

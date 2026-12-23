@@ -176,8 +176,7 @@ def update(dt: float) -> bool:
     model_d: np.ndarray = common.rotate_y(ui["angle"]) @ common.scale_m(
         x=1.05, y=1.05, z=1.05
     )
-    mv_d: np.ndarray = light_view @ model_d
-    common.upload_matrix(loc=state["mv_loc_d"], m=mv_d)
+    common.upload_matrix(loc=state["mv_loc_d"], m=light_view @ model_d)
     GL.glBindVertexArray(state["vao_d"])
     GL.glDrawArrays(GL.GL_TRIANGLES, 0, state["count"])
 

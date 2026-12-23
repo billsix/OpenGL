@@ -90,8 +90,7 @@ def update(dt: float) -> bool:
     common.upload_matrix(loc=state["mv_loc"], m=mv)
     common.upload_matrix3(loc=state["n_loc"], m=mv[:3, :3])
     # inverse view (rotation only, orthogonal -> transpose)
-    inv_view_3: np.ndarray = state["view"][:3, :3].T
-    common.upload_matrix3(loc=state["inv_view_loc"], m=inv_view_3)
+    common.upload_matrix3(loc=state["inv_view_loc"], m=state["view"][:3, :3].T)
     GL.glActiveTexture(GL.GL_TEXTURE0)
     GL.glBindTexture(GL.GL_TEXTURE_CUBE_MAP, state["cubemap"])
     GL.glBindVertexArray(state["vao"])
