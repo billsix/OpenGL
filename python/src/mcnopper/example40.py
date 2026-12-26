@@ -149,7 +149,7 @@ def init() -> bool:
     GL.glUniform3f(
         common.uniform(prog=prog_sphere, name="u_lightDirection"), *light
     )
-    # The C sets the sphere's colour once in initSphere (render_sphere.c:
+    # The C sets the sphere's color once in initSphere (render_sphere.c:
     # color = {1, 1, 0, 1}). The port set u_color only on the CLOTH program
     # (above), so the sphere program's u_color stayed at its zero default and
     # sphere.frag.glsl's fragColor = u_color * lambert drew the sphere black on

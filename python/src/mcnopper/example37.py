@@ -151,7 +151,7 @@ def _shade(
     for light_pos, light_color in LIGHTS:
         light_dir: np.ndarray = np.array(light_pos) - hit_pos
         light_dir /= np.linalg.norm(light_dir, axis=1, keepdims=True)
-        # The C marches from the light back towards the hit: the surface is
+        # The C marches from the light back toward the hit: the surface is
         # lit when the first thing that ray meets is the hit's own primitive.
         origin: np.ndarray = np.broadcast_to(
             np.array(light_pos, dtype=np.float32), hit_pos.shape

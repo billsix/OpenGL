@@ -63,7 +63,7 @@ def init() -> bool:
     )
     GL.glEnableVertexAttribArray(1)
     GL.glBindBuffer(GL.GL_ELEMENT_ARRAY_BUFFER, vbo_i)
-    # The voxel colour is each group's map_Kd (ChessKing.tga, ChessColumn.tga),
+    # The voxel color is each group's map_Kd (ChessKing.tga, ChessColumn.tga),
     # sampled on unit 1 by voxelize.frag; the C loads them GL_LINEAR, no mips.
     GL.glActiveTexture(GL.GL_TEXTURE1)
     common.upload_material_diffuse_textures(

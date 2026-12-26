@@ -67,11 +67,11 @@ sites.
 
 ### 01–08 (confidence high throughout)
 
-- **01 FAITHFUL.** Window only. Port re-issues `glClearColor` per frame for its colour
+- **01 FAITHFUL.** Window only. Port re-issues `glClearColor` per frame for its color
   picker.
 - **02 MINOR DRIFT.** NDC triangle; window aspect is the picture (C `main.c:181`
   640×480).
-- **03 MINOR DRIFT.** `desert.tga` 1024×768: C centre-crops at 640×480, port letterboxes
+- **03 MINOR DRIFT.** `desert.tga` 1024×768: C center-crops at 640×480, port letterboxes
   at 1280×720. Low-confidence risk: `reshape` uploaded the MVP without `glUseProgram`
   (05–08 guard this) — add `GL.glUseProgram(state["prog"])`.
 - **04 MINOR DRIFT.** C model is a static `RotateRzRxRy(0,45,45)`; port defaulted
@@ -95,9 +95,9 @@ sites.
 - **13 MINOR DRIFT.** `tessellation.cont.glsl` deliberately changed (root cause 8);
   `wireframe` checkbox is a no-op (geometry stage emits `line_strip`).
 - **14 FUNCTIONAL GAP.** Top view renders the wrong picture: C feeds pass-one culling
-  and the pass-two LOD centre from the *person* camera (`main.c:790-820`) and only the
+  and the pass-two LOD center from the *person* camera (`main.c:790-820`) and only the
   view matrix from the active view; port overwrote `cam_pos/cam_dir` with the top view
-  first → static uniform-LOD disc instead of the travelling FOV wedge.
+  first → static uniform-LOD disc instead of the traveling FOV wedge.
 - **15 MINOR DRIFT.** `Water.frag.glsl` diff is comment-only. Background sphere drawn
   with culling disabled + a stale comment; C uses `glFrontFace(GL_CW)` with culling on
   (`renderBackground.c:171`). Visually identical.
@@ -119,9 +119,9 @@ sites.
   seams produce open shadow volumes → stencil streaks.
 - **23 MINOR DRIFT.** Grid plane 2× too large (root cause 3; C `(3,3,16,16)` → ±1.5).
 - **24 FUNCTIONAL GAP.** `_perlin_3d` was nearest-neighbour-upsampled white noise,
-  min-max normalised; C
+  min-max normalized; C
   `glusPerlinCreateNoise3D(64³, seed 0, freq 8, amp 192, persist 0.5, 4 octaves)` is
-  trilinearly interpolated lattice noise, truncated to bytes, not normalised. Blocky
+  trilinearly interpolated lattice noise, truncated to bytes, not normalized. Blocky
   pits vs smooth. Port the GLUS routine.
 
 ### 25–32 (confidence high, 29 medium-high)
@@ -147,7 +147,7 @@ sites.
   stretched.
 - **31 FUNCTIONAL GAP.** Pawn textures/materials dropped (root cause 5): C draws each
   `ChessPawn.obj` group with `ChessPawn.tga`/`ChessColumn.tga` and `u_useTexture = 1`;
-  port grey, untextured. Window 1024×768.
+  port gray, untextured. Window 1024×768.
 - **32 FUNCTIONAL GAP.** **Depth test never enabled** (C `main.c:443`, toggled around
   the resolve; port enabled culling only) → Venus overdraws in index order. 4:3 MSAA FBO
   stretched onto 16:9. The IBL path matches the C 32 (direct importance sampling of the
@@ -156,9 +156,9 @@ sites.
 ### 33–40 (confidence high)
 
 - **33 BROKEN.** `GL_DEPTH_TEST` never enabled (C `main.c:759`) → Venus overdraws in
-  index order. 4:3 FBO stretched onto the 16:9 default window. Colour keys `5`–`0` had
-  no widget. **IBL build itself matches the C 33** (own prefilter shaders sampling the
-  2-D panorama).
+  index order. 4:3 FBO stretched onto the 16:9 default window. Color keys `5`–`0` had no
+  widget. **IBL build itself matches the C 33** (own prefilter shaders sampling the 2-D
+  panorama).
 - **34 MINOR DRIFT.** Slider ranges ≠ C clamps; depth texture left bound as attachment;
   window.
 - **35 MINOR DRIFT.** Window (C 1024×768 = peel-texture size); otherwise verified equal.
@@ -167,7 +167,7 @@ sites.
   overflow). Context 4.3 requested for `#version 440` shaders (C 4.4).
 - **37 BROKEN.** Image upside down (`ndc_y` sign; GLUS fills rows bottom-up
   `glus_raytrace.c:55`); oriented box drawn axis-aligned (`_box_dist` discarded the 20°
-  Y orientation); background grey in C vs blue; NEAREST vs LINEAR filter.
+  Y orientation); background gray in C vs blue; NEAREST vs LINEAR filter.
 - **38 FAITHFUL. 39 FAITHFUL.** (window 640×480.)
 - **40 MINOR DRIFT.** Cloth grid 2× too large (root cause 3; C `(2,2)` → ±1); sphere 64
   slices in C vs 32; window 1024×768; `cloth.comp.glsl` brace/comment drift only.
@@ -180,14 +180,14 @@ sites.
   missing `Translate(0,-1.5,0)`; material differs; 4:3 FBO stretched to 16:9;
   auto-rotate inverted.
 - **43 BROKEN.** Per-group materials dropped (root cause 5): C draws Cone green / Sphere
-  red / Cube blue from `three_objects.mtl`; port one grey mesh. Camera differs. Window
+  red / Cube blue from `three_objects.mtl`; port one gray mesh. Camera differs. Window
   640×480.
 - **44 FAITHFUL.**
-- **45 BROKEN.** The voxel colour *is* `texture(u_diffuse)` (`voxelize.frag.glsl:124`);
-  C loads each material's `map_Kd` and binds per group; port never loaded a texture →
+- **45 BROKEN.** The voxel color *is* `texture(u_diffuse)` (`voxelize.frag.glsl:124`); C
+  loads each material's `map_Kd` and binds per group; port never loaded a texture →
   black silhouette. Needs root cause 5.
 - **46 FUNCTIONAL GAP.** All 25 Sponza materials (24 textured) replaced by the C's
-  no-material fallback grey (root cause 5); sphere orbit default running (C paused);
+  no-material fallback gray (root cause 5); sphere orbit default running (C paused);
   W/S/A/D walk has no widget.
 - **47 MINOR DRIFT.** Camera differs; reshuffle auto-starts the sort (C waits for
   Space); step-delay range 0..1000.
@@ -215,11 +215,11 @@ sites.
 | 25, 31 | per-group materials + `map_Kd` textures |
 | 28 | teapot, cyan, 640×480 G-buffer |
 | 29 | GLUS ray-sphere semantics; shadow occluders bounded to 0 < t ≤ light distance |
-| 32, 33 | `GL_DEPTH_TEST` on/off around the resolve; slider floors; 33 colour-material widget |
+| 32, 33 | `GL_DEPTH_TEST` on/off around the resolve; slider floors; 33 color-material widget |
 | 36 | linked-list SSBO 32 B per node |
 | 37 | rewritten to the C's `march` (GLUS rays, oriented boxes, 0.8 background, NEAREST), pixel-equal ±1 to a C build |
 | 40 | sphere 64 slices |
-| 43 | per-group `.mtl` colours |
+| 43 | per-group `.mtl` colors |
 | 45 | per-group `map_Kd` on unit 1 |
 | 46 | per-group `.mtl` materials/textures in both passes, anisotropy |
 | 47 | camera matched, step delay 0–1000 |

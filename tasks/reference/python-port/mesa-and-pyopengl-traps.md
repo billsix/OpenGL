@@ -51,7 +51,7 @@ each frame (shimmer). Fix in GLSL: `#extension GL_ARB_fragment_shader_interlock`
 shaders that already use `imageAtomic*`** — atomics serialize on their own. **Make it
 `: enable` + `#ifdef`, not `: require`** — radeonsi supports the extension but
 **llvmpipe does not**, so a `require` turns the shader into a compile error there;
-guarded, it degrades to the upstream's unordered behaviour.
+guarded, it degrades to the upstream's unordered behavior.
 
 ## 4. Clear a texture with `glClearTexImage`, not a zero PBO + `glTexSubImage`
 

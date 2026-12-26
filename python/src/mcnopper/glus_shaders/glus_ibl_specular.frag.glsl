@@ -22,7 +22,7 @@
 // Pre-filter the environment map for a given roughness level using GGX importance
 // sampling with the N=V=R split-sum approximation (Karis / Epic 2013).
 // Samples from a mipmapped cubemap (not directly from the equirectangular panorama)
-// to avoid distortion artefacts near the poles.
+// to avoid distortion artifacts near the poles.
 //
 // see http://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf
 // see https://github.com/KhronosGroup/glTF-Sample-Renderer

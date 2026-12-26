@@ -11,8 +11,8 @@ here if you need it. `run_demo` already carries the one hook the method needs
 | Class | Findable headlessly? | How |
 | -- | -- | -- |
 | **CRASH** — the demo raises before or during its first frames | yes | non-124 exit code + stderr tail |
-| **BLANK** — a window opens and nothing is drawn | yes | ≤3 distinct colours in the capture |
-| **RENDERED** — a plausible picture | yes, that it *exists* | >3 colours |
+| **BLANK** — a window opens and nothing is drawn | yes | ≤3 distinct colors in the capture |
+| **RENDERED** — a plausible picture | yes, that it *exists* | >3 colors |
 | *Correct* — matches the C original | **no** | needs the C frame side by side, or a human |
 
 `RENDERED` means *worth a human look*, not *right*. A no-display sweep shortens the
@@ -48,9 +48,9 @@ context and every ARB-aliased GL 4.2+ entry point (`glTexStorage2D`,
 ## 3. When X captures are black: photograph the back buffer
 
 On recent Mesa a GL window's pixels may not reach Xvfb at all (`import -window root` is
-one colour even inside the container). The demo can still be photographed from inside
-the process, just before a swap, which is also stronger evidence (no window manager in
-the way): wrap `glfw.swap_buffers`, and on the chosen frame read the back buffer with
+one color even inside the container). The demo can still be photographed from inside the
+process, just before a swap, which is also stronger evidence (no window manager in the
+way): wrap `glfw.swap_buffers`, and on the chosen frame read the back buffer with
 `glReadPixels`.
 
 - **Read the LAST of N frames, not the first.** imgui hides a new window for its

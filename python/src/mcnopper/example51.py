@@ -167,7 +167,7 @@ def _wigner_matrices(world: np.ndarray, degree: int) -> np.ndarray:
     is conjugated by the Condon-Shortley phase diag((-1)^m) to bridge the
     standard real-SH basis and the glTF/Inria convention the shader uses.
     """
-    # Normalised rotation columns of the world matrix, column-major flat.
+    # Normalized rotation columns of the world matrix, column-major flat.
     cols: np.ndarray = world[:3, :3].astype(np.float32)
     norms: np.ndarray = np.linalg.norm(cols, axis=0)
     norms[norms <= 1e-6] = 1.0

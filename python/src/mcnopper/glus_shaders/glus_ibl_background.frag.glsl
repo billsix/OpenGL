@@ -33,7 +33,7 @@ uniform int       u_face;
 in vec2  v_texCoord;
 out vec4 fragColor;
 
-// Equirectangular UV from a normalised direction.
+// Equirectangular UV from a normalized direction.
 vec2 panorama(vec3 ray)
 {
     return vec2(0.5 + 0.5 * atan(ray.x, -ray.z) / GLUS_PI,

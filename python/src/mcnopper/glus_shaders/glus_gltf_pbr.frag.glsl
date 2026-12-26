@@ -92,7 +92,7 @@ void main(void)
     float aoSample        = texture(u_occlusionTexture, selectUV(u_occlusionTexCoordSet)).r;
     vec3  emissiveSample  = texture(u_emissiveTexture, selectUV(u_emissiveTexCoordSet)).rgb;
 
-    // ---------- Base colour + alpha (modulated by the vertex colour) ----------
+    // ---------- Base color + alpha (modulated by the vertex color) ----------
     vec4 baseColor = baseColorSample * u_baseColorFactor * v_color;
 
     if (u_alphaMode == 1 && baseColor.a < u_alphaCutoff)

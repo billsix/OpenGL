@@ -188,7 +188,7 @@ def init() -> bool:
     )
     GL.glUniform1i(common.uniform(prog=prog_full, name="u_msaaSamples"), MSAA)
 
-    # MSAA HDR framebuffer: GL_RGBA16F colour + 24-bit depth, as the C example.
+    # MSAA HDR framebuffer: GL_RGBA16F color + 24-bit depth, as the C example.
     full_tex: int = GL.glGenTextures(1)
     GL.glBindTexture(GL.GL_TEXTURE_2D_MULTISAMPLE, full_tex)
     GL.glTexImage2DMultisample(
@@ -307,7 +307,7 @@ def update(dt: float) -> bool:
     # --- Advance skinning / TRS animation (= glusGltfUpdateAnimation) ---
     gltf.update_animation(scene=scene, dt=dt)
 
-    # The fit matrix centres the model at the origin, so the C build's
+    # The fit matrix centers the model at the origin, so the C build's
     # sceneCenter is the origin here and its sceneRadius is state["radius"].
     radius: float = state["radius"]
     orbit: float = radius * CAMERA_ORBIT_RADIUS_FACTOR
@@ -330,7 +330,7 @@ def update(dt: float) -> bool:
     ]
     view: np.ndarray = common.look_at(eye=eye, center=[0, 0, 0], up=[0, 1, 0])
     vp: np.ndarray = proj @ view
-    # Background: view rotation only, so the sphere is centred on the eye.
+    # Background: view rotation only, so the sphere is centered on the eye.
     bg_view: np.ndarray = view.copy()
     bg_view[:3, 3] = 0.0
     bg_vp: np.ndarray = proj @ bg_view
