@@ -24,7 +24,7 @@
 // BRDF_Lambert = albedo/PI, both factors cancel and the estimator reduces to simply
 // summing the incoming radiance and dividing by the sample count.
 // Samples from a mipmapped cubemap (not directly from the equirectangular panorama)
-// to avoid distortion artefacts near the poles.
+// to avoid distortion artifacts near the poles.
 //
 // see http://www.pbr-book.org/ Chapter 13 (Monte Carlo Integration)
 // see https://github.com/KhronosGroup/glTF-Sample-Renderer

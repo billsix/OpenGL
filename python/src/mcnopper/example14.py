@@ -290,8 +290,8 @@ def update(dt: float) -> bool:
     )
     cam_up: np.ndarray = np.array([0.0, 1.0, 0.0], dtype=np.float32)
     # The active view only picks the view matrix. Pass one's culling and
-    # pass two's LOD centre always take the PERSON camera (C main.c uses
-    # g_personView for them), so the top view shows the travelling wedge.
+    # pass two's LOD center always take the PERSON camera (C main.c uses
+    # g_personView for them), so the top view shows the traveling wedge.
     view_pos: np.ndarray = cam_pos
     view_dir: np.ndarray = cam_dir
     view_up: np.ndarray = cam_up

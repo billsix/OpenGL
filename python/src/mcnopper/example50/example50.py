@@ -83,7 +83,7 @@ REC709_TO_REC2020: np.ndarray = np.array(
     dtype=np.float32,
 )
 
-# Output colour-space ids; must match shader/fullscreen.frag.glsl and main.c.
+# Output color-space ids; must match shader/fullscreen.frag.glsl and main.c.
 OUTPUT_COLORSPACES: tuple[str, ...] = (
     "linear (Rec.709)",
     "sRGB",
@@ -139,7 +139,7 @@ def _fit_matrix(scene: gltf.Scene) -> tuple[np.ndarray, float]:
 def init() -> bool:
     print("[Example 50] Loading glTF + building IBL (~5s)...")  # noqa: T201
     # Convert the panorama from linear Rec.709 into linear Rec.2020 so all
-    # derived IBL textures end up in the working colour space already. The
+    # derived IBL textures end up in the working color space already. The
     # .hdr file is float32 RGB, so this conversion is lossless (as the C).
     w_px, h_px, pixels = common.load_hdr(common.find_media(PANORAMA))
     rec2020: np.ndarray = (pixels @ REC709_TO_REC2020.T).astype(np.float32)
@@ -246,7 +246,7 @@ def init() -> bool:
     )
     GL.glUniform1i(common.uniform(prog=prog_full, name="u_msaaSamples"), MSAA)
 
-    # MSAA HDR framebuffer: GL_RGBA16F colour + 24-bit depth, as the C example.
+    # MSAA HDR framebuffer: GL_RGBA16F color + 24-bit depth, as the C example.
     full_tex: int = GL.glGenTextures(1)
     GL.glBindTexture(GL.GL_TEXTURE_2D_MULTISAMPLE, full_tex)
     GL.glTexImage2DMultisample(
@@ -368,7 +368,7 @@ def update(dt: float) -> bool:
     # --- Advance skinning / TRS animation (= glusGltfUpdateAnimation) ---
     gltf.update_animation(scene=scene, dt=dt)
 
-    # The fit matrix centres the model at the origin, so the C build's
+    # The fit matrix centers the model at the origin, so the C build's
     # sceneCenter is the origin here and its sceneRadius is state["radius"].
     radius: float = state["radius"]
     orbit: float = radius * CAMERA_ORBIT_RADIUS_FACTOR
@@ -391,7 +391,7 @@ def update(dt: float) -> bool:
     ]
     view: np.ndarray = common.look_at(eye=eye, center=[0, 0, 0], up=[0, 1, 0])
     vp: np.ndarray = proj @ view
-    # Background: view rotation only, so the sphere is centred on the eye.
+    # Background: view rotation only, so the sphere is centered on the eye.
     bg_view: np.ndarray = view.copy()
     bg_view[:3, 3] = 0.0
     bg_vp: np.ndarray = proj @ bg_view

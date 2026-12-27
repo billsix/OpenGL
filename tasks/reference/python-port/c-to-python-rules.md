@@ -90,7 +90,7 @@ order picks it over the C sibling:
 **The `#version` is otherwise the C's** (`common._maybe_bump_version` raises a
 `layout(binding)` shader to 420 at load; `mesa-and-pyopengl-traps.md` §6). Never
 hand-reduce, "simplify", restyle or re-derive a shader; if the port needs different
-behaviour, that is a Python-side change (uniforms, texture formats/units, GL state,
+behavior, that is a Python-side change (uniforms, texture formats/units, GL state,
 camera). Decided by the maintainer (William Emerison Six <billsix@gmail.com>,
 2026-10-13) after a hand-written PBR shader hid two Python-side bugs (an HDR overflow
 and unfiltered importance sampling) behind shading differences.
